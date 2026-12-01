@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Connection/session actor, stream dispatcher, bounded buffers, standard QUIC adapter. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with loopback using a maintained QUIC library, typed stream lifecycle and flow control; separate transport from guest application logic.
+
+### Executable acceptance workload
+Open multiple streams, cancel one, simulate loss through a test adapter and confirm unaffected streams complete; enforce connection/stream caps.
+
+### Formal obligations
+Stream isolation, state transitions, bounded buffers. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Stream throughput, connection setup and p99 latency. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
