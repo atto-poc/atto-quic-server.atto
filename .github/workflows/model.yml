@@ -11,3 +11,4 @@ jobs:
           set -euo pipefail
           node formal/stream-lifecycle.mjs
           node formal/offset-credit.mjs
+          node formal/congestion-accounting.mjs
