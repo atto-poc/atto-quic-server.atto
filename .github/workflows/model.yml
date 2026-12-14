@@ -12,3 +12,4 @@ jobs:
           node formal/stream-lifecycle.mjs
           node formal/offset-credit.mjs
           node formal/congestion-accounting.mjs
+          node formal/path-amplification.mjs
