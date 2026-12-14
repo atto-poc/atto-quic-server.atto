@@ -7,4 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node formal/stream-lifecycle.mjs
+      - run: |
+          set -euo pipefail
+          node formal/stream-lifecycle.mjs
+          node formal/offset-credit.mjs
